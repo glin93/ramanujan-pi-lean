@@ -1,17 +1,49 @@
-# Ramanujan’s 1103 series in Lean 4
+[![Ramanujan’s 1103 series for the reciprocal of π, formalized in Lean 4](docs/ramanujan.png)](AuditFinal.lean)
 
-A machine-checked proof of the factorial series for $1/\pi$, including convergence. The repository also contains a study of how the final proof reflects the work of a theorem-proving agent.
+<p align="center">
+  <a href="lean-toolchain"><img alt="Lean 4.32.0-rc1" src="https://img.shields.io/badge/Lean-4.32.0--rc1-123557?style=flat-square"></a>
+  <a href="https://github.com/leanprover-community/mathlib4/tree/360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56"><img alt="mathlib revision 360da6f" src="https://img.shields.io/badge/mathlib-360da6f-087671?style=flat-square"></a>
+  <a href="https://github.com/glin93/ramanujan-pi-lean/actions/workflows/artifacts.yml"><img alt="Artifact consistency" src="https://github.com/glin93/ramanujan-pi-lean/actions/workflows/artifacts.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="Original code under Apache 2.0" src="https://img.shields.io/badge/code-Apache%202.0-123557?style=flat-square"></a>
+</p>
 
-$$
-\frac1\pi=\frac{2\sqrt2}{9801}\sum_{n=0}^\infty
-\frac{(4n)!\,(1103+26390n)}{(n!)^4\,396^{4n}}.
-$$
+<p align="center">
+  <a href="AuditFinal.lean"><b>Exact statement</b></a> ·
+  <a href="#quick-start"><b>Quick start</b></a> ·
+  <a href="#reusable-lemmas"><b>Lean libraries</b></a> ·
+  <a href="paper/what-survives.pdf"><b>Paper ↗</b></a> ·
+  <a href="README.zh.md"><b>中文</b></a>
+</p>
 
-**Lean** · [Exact statement](AuditFinal.lean) · [Final proof](RamanujanPi/Proof/Ramanujan1103.lean) · [Reusable lemmas](#reusable-lemmas) · [中文说明](README.zh.md)
+Lean proves **convergence and the exact sum** of Ramanujan’s 1103 series. The [final theorem](RamanujanPi/Proof/Ramanujan1103.lean) has no hypotheses. Its proof uses mathlib and two libraries you can import independently.
 
-**Research** · [Read the paper](paper/what-survives.pdf) · [Reproduce the tables](research/trajectory/README.md) · [Compare the proofs](research/trajectory/Routes.lean)
+## Proof architecture
 
-## Check the theorem
+[![QSeries and PolyCert support the series and period arguments in RamanujanPi. AuditFinal checks the complete factorial statement.](docs/architecture.png)](#proof-guide)
+
+The arrows show how the proof is assembled. The two teal bars mark reusable libraries. The center column belongs to the application.
+
+| Start with | What you can do | Try it |
+|---|---|---|
+| [`QSeries`](QSeries.lean) | Take Abel means, split double sums or use a first integral | [Abel limit](examples/Abel.lean) |
+| [`PolyCert`](PolyCert.lean) | Check bivariate integer certificates over a commutative ring | [Difference of squares](examples/Check.lean) |
+| [`RamanujanPi`](RamanujanPi.lean) | Recover convergence and the value of the series from one theorem | [Use the proof](examples/Use.lean) |
+
+## Quick start
+
+Install [elan](https://github.com/leanprover/elan) and Git. The first build fetches the pinned dependencies.
+
+~~~sh
+git clone https://github.com/glin93/ramanujan-pi-lean.git
+cd ramanujan-pi-lean
+lake build
+lake env lean AuditFinal.lean
+~~~
+
+The default build includes the theorem and its independent statement check. Lean reports only `propext`, `Classical.choice` and `Quot.sound`. The workflow badge tracks research artifacts. Run the commands above to check the proof.
+
+<details>
+<summary><b>Read the exact Lean statement and audit commands</b></summary>
 
 [AuditFinal.lean](AuditFinal.lean) states the result without project-specific abbreviations. Its proof is the main theorem itself.
 
@@ -26,19 +58,7 @@ theorem audited_ramanujan_1103 :
   ramanujan_1103
 ~~~
 
-This development branch uses only Lean 4.32.0-rc1 and
-[mathlib 360da6f](https://github.com/leanprover-community/mathlib4/tree/360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56)
-with its usual dependencies. Install elan and Git. The initial dependency fetch needs network
-access. From the project root, run the following.
-
-~~~sh
-lake build
-lake env lean AuditFinal.lean
-lake env lean examples/Use.lean
-~~~
-
-The default build includes the unconditional theorem. No Python generation, external Clausen
-file or custom LEAN_PATH is required. Optional commands are listed below.
+The proof builds without Python, a separate Clausen download or a custom `LEAN_PATH`.
 
 | Command | Purpose |
 |---|---|
@@ -51,6 +71,8 @@ file or custom LEAN_PATH is required. Optional commands are listed below.
 The axiom lists contain propext, Classical.choice and Quot.sound. Each module replay loads its
 imports. This uses the same Lean kernel. See [the example](examples/Use.lean).
 For the historical paper build see [v1.0.0](https://github.com/glin93/ramanujan-pi-lean/tree/v1.0.0).
+
+</details>
 
 ## Reusable lemmas
 
@@ -80,6 +102,8 @@ The checker uses signed integer coefficients in two variables. The derivative AP
 
 ## Proof guide
 
+The 29-fold pattern in the banner refers to the degree of the Weber equation. Here is how that equation enters the proof.
+
 1. [Normalize the factorial series](RamanujanPi/Series.lean) and split its value into [two moments](RamanujanPi/Target.lean). [Clausen's identity](RamanujanPi/Proof/Bridge.lean) and a [quadratic transformation](RamanujanPi/Proof/Quadratic.lean) relate the moments to hypergeometric periods.
 2. Use a [Wronskian](RamanujanPi/Proof/Wronskian.lean) and a [period transformation](RamanujanPi/Proof/Reduction.lean) to reduce the problem to a [modular equation](RamanujanPi/Proof/Modular.lean). The [local curve derivative](RamanujanPi/Curve.lean) supplies the factor 1103/3267.
 3. Establish [inversion](RamanujanPi/Proof/Inversion.lean) using double sums and differential identities. Prove the degree-29 relation by [local uniqueness](RamanujanPi/Proof/Unique29.lean), an [implicit branch](RamanujanPi/Proof/Implicit29.lean), and [analytic continuation](RamanujanPi/Proof/Continuation29.lean).
@@ -95,7 +119,7 @@ See [NOTICE](NOTICE) for historical dependencies.
 
 [**What Survives the Proof? Credit Assignment in a Lean Formalization of Ramanujan’s 1103 Series**](paper/what-survives.pdf) · Zehao Lin
 
-The published measurements refer to v1.0.0. The original proof reaches 13 of 25 sufficient-condition theorems. Eight additional checked proofs, including a syntax control, recover all 12 omitted stages between them. The study distinguishes proof references from historical search value. Run the saved-data analysis with Python alone.
+The paper’s measurements refer to v1.0.0. The original proof reaches 13 of 25 sufficient-condition theorems. Eight additional checked proofs, including a syntax control, recover all 12 omitted stages between them. The study distinguishes proof references from historical search value. Run the saved-data analysis with Python alone.
 
 ~~~sh
 python3 research/trajectory/analyze.py
