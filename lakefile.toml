@@ -1,5 +1,5 @@
 name = "ramanujan_pi"
-defaultTargets = ["RamanujanPi"]
+defaultTargets = ["AuditFinal"]
 
 [leanOptions]
 autoImplicit = false
@@ -11,3 +11,12 @@ rev = "360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56"
 
 [[lean_lib]]
 name = "RamanujanPi"
+
+[[lean_lib]]
+name = "PolyCert"
+
+[[lean_lib]]
+name = "QSeries"
+
+[[lean_lib]]
+name = "AuditFinal"

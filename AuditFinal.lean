@@ -1,4 +1,4 @@
-import Ramanujan1103
+import RamanujanPi
 
 /-- Check the exact factorial statement without referring to the project definitions. -/
 theorem audited_ramanujan_1103 :
@@ -9,3 +9,5 @@ theorem audited_ramanujan_1103 :
   ramanujan_1103
 
 #print axioms audited_ramanujan_1103
+#print axioms ramanujan_1103
+#print axioms ramanujan_1103_textbook

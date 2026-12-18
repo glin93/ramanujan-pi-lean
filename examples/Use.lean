@@ -1,4 +1,4 @@
-import Ramanujan1103
+import RamanujanPi
 
 open RamanujanPi
 
@@ -9,6 +9,6 @@ example : (∑' n, term n) = 9801 / (2 * Real.sqrt 2) * Real.pi⁻¹ :=
 #print axioms ramanujan_1103
 #print axioms ramanujan_1103_textbook
 #check RamanujanPi.zero_of_flux
-#check RamanujanPi.Weber29.triangles
-#check RamanujanPi.Weber29.radix_zero
-#check RamanujanPi.Weber29.speed_ratio_constant
+#check QSeries.tsum_eq_diagonal_add_triangles
+#check PolyCert.radix_zero
+#check QSeries.speed_ratio_constant

@@ -27,11 +27,12 @@ def encode(p):
         return term
     return combine(0,max(rows))
 
-file=Path(__file__).with_name("PackedData.lean")
+file=Path(__file__).resolve().parents[1]/"RamanujanPi"/"Proof"/"PackedData.lean"
 with file.open("w") as f:
-    f.write("""import CertExpr
+    f.write("""import PolyCert.CertExpr
 
 noncomputable section
+open PolyCert
 namespace RamanujanPi.Weber29.Certificate
 open CertExpr
 set_option maxHeartbeats 3000000

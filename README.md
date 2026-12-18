@@ -7,7 +7,7 @@ $$
 \frac{(4n)!\,(1103+26390n)}{(n!)^4\,396^{4n}}.
 $$
 
-**Lean** · [Exact statement](AuditFinal.lean) · [Final proof](Checks/Ramanujan1103.lean) · [Reusable lemmas](#reusable-lemmas) · [中文说明](README.zh.md)
+**Lean** · [Exact statement](AuditFinal.lean) · [Final proof](RamanujanPi/Proof/Ramanujan1103.lean) · [Reusable lemmas](#reusable-lemmas) · [中文说明](README.zh.md)
 
 **Research** · [Read the paper](paper/what-survives.pdf) · [Reproduce the tables](research/trajectory/README.md) · [Compare the proofs](research/trajectory/Routes.lean)
 
@@ -16,7 +16,7 @@ $$
 [AuditFinal.lean](AuditFinal.lean) states the result without project-specific abbreviations. Its proof is the main theorem itself.
 
 ~~~lean
-import Ramanujan1103
+import RamanujanPi
 
 theorem audited_ramanujan_1103 :
     HasSum (fun n : ℕ =>
@@ -26,61 +26,76 @@ theorem audited_ramanujan_1103 :
   ramanujan_1103
 ~~~
 
-Install elan, Git, Python 3.10+, curl, shasum, and a POSIX shell. The pinned versions are Lean 4.32.0-rc1 and [mathlib 360da6f](https://github.com/leanprover-community/mathlib4/tree/360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56). The first run needs network access.
+This development branch uses only Lean 4.32.0-rc1 and
+[mathlib 360da6f](https://github.com/leanprover-community/mathlib4/tree/360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56)
+with its usual dependencies. Install elan and Git. The initial dependency fetch needs network
+access. From the project root, run the following.
 
 ~~~sh
-git clone https://github.com/glin93/ramanujan-pi-lean.git
-cd ramanujan-pi-lean
-shasum -a 256 -c Checks/verified.sha256
-sh check-bridge.sh
+lake build
+lake env lean AuditFinal.lean
+lake env lean examples/Use.lean
 ~~~
 
-The script checks the numeric inputs, fetches a pinned external Clausen source, checks its SHA-256, builds the core library and the additional modules, and checks the three final axiom lists. Expected axioms are exactly **propext, Classical.choice, Quot.sound**. See the [recorded audit](Checks/audit.txt). For optional kernel replay of the last three modules run <code>sh replay-final.sh</code>.
+The default build includes the unconditional theorem. No Python generation, external Clausen
+file or custom LEAN_PATH is required. Optional commands are listed below.
 
-### Use it in a Lean file
+| Command | Purpose |
+|---|---|
+| <code>sh fetch-cache.sh</code> | Fetch mathlib cache for the imported modules |
+| <code>sh check-bridge.sh</code> | Build main and auxiliary routes, check three axiom lists |
+| <code>sh replay-final.sh</code> | Replay all project library modules using leanchecker |
+| <code>sh diagnostics.sh</code> | Run auxiliary Python calculations separately |
+| <code>sh research/community/lint.sh</code> | Check seven reusable modules with pinned linters |
 
-After the full build, try [examples/Use.lean](examples/Use.lean) to recover summability and the value of the sum.
-
-~~~sh
-lake env sh -c 'LEAN_PATH="$PWD/.local:$LEAN_PATH" lean examples/Use.lean'
-~~~
-
-The core library is available with <code>import RamanujanPi</code> after <code>lake build</code>. It contains the series and preliminary results. The unconditional theorem needs the extra modules in <code>.local</code> built by the full script. Keep that directory on LEAN_PATH for the examples. The external source is excluded from Git.
+The axiom lists contain propext, Classical.choice and Quot.sound. Each module replay loads its
+imports. This uses the same Lean kernel. See [the example](examples/Use.lean).
+For the historical paper build see [v1.0.0](https://github.com/glin93/ramanujan-pi-lean/tree/v1.0.0).
 
 ## Reusable lemmas
 
-**Try a small standalone example first.** The signed radix argument transports a single integer equality to every real evaluation point, given an exponent bound and a bound on total absolute coefficient mass. The example needs only mathlib and one project file. It avoids the Clausen download and the full proof build.
+Use <code>import PolyCert</code> for polynomial certificates, <code>import QSeries</code>
+for analysis lemmas, or <code>import RamanujanPi</code> for the full application.
+The two smaller libraries build independently of the application.
 
 ~~~sh
-lake exe cache get $(awk '/^import Mathlib\./ {print $2}' Checks/Radix.lean)
+lake build PolyCert QSeries
+lake env lean examples/Check.lean
+lake env lean examples/Abel.lean
 sh examples/radix.sh
 ~~~
 
+The [difference-of-squares example](examples/Check.lean) works over any commutative ring.
+The checker uses signed integer coefficients in two variables. The derivative API is real.
+
 | Problem | Lean declaration | Entry point |
 |---|---|---|
-| Recover a polynomial identity from bounded integer data | radix_zero | [Radix](Checks/Radix.lean) · [Example](examples/Radix.lean) |
-| Split a summable double series into a diagonal and two triangles | triangles | [Triangles](Checks/Triangles.lean) |
+| Take Abel means of any convergent real sequence | Real.tendsto_abelMean_of_tendsto | [AbelMean](QSeries/AbelMean.lean) |
+| Recover a polynomial identity from bounded integer data | radix_zero | [Radix](PolyCert/Radix.lean) · [Example](examples/Radix.lean) |
+| Split a summable double series into a diagonal and two triangles | tsum_eq_diagonal_add_triangles | [Triangles](QSeries/Triangles.lean) |
 | Prove uniqueness at a singular endpoint by two mean-value bounds | zero_of_flux | [Uniqueness](RamanujanPi/Uniqueness.lean) |
-| Turn a first integral and limits into local constancy | speed_ratio_constant | [FirstIntegral](Checks/FirstIntegral.lean) |
+| Turn a first integral and limits into local constancy | speed_ratio_constant | [FirstIntegral](QSeries/FirstIntegral.lean) |
 | Obtain summability via a ratio bound | term_step, summable_term | [Series](RamanujanPi/Series.lean) |
-| Verify a bivariate certificate by integer packing | check_sound | [CertExpr](Checks/CertExpr.lean) |
+| Verify a bivariate certificate by integer packing | check_sound | [CertExpr](PolyCert/CertExpr.lean) |
 
 ## Proof guide
 
-1. [Normalize the factorial series](RamanujanPi/Series.lean) and split its value into [two moments](RamanujanPi/Target.lean). [Clausen's identity](Checks/Bridge.lean) and a [quadratic transformation](Checks/Quadratic.lean) relate the moments to hypergeometric periods.
-2. Use a [Wronskian](Checks/Wronskian.lean) and a [period transformation](Checks/Reduction.lean) to reduce the problem to a [modular equation](Checks/Modular.lean). The [local curve derivative](RamanujanPi/Curve.lean) supplies the factor 1103/3267.
-3. Establish [inversion](Checks/Inversion.lean) using double sums and differential identities. Prove the degree-29 relation by [local uniqueness](Checks/Unique29.lean), an [implicit branch](Checks/Implicit29.lean), and [analytic continuation](Checks/Continuation29.lean).
-4. [Clear denominators](Checks/Clear29.lean) and verify a polynomial factorization. Python finds a quotient. Lean [checks its packed encoding](Checks/PackedProof.lean) with the kernel and [transfers it to the analytic problem](Checks/Ramanujan1103.lean).
+1. [Normalize the factorial series](RamanujanPi/Series.lean) and split its value into [two moments](RamanujanPi/Target.lean). [Clausen's identity](RamanujanPi/Proof/Bridge.lean) and a [quadratic transformation](RamanujanPi/Proof/Quadratic.lean) relate the moments to hypergeometric periods.
+2. Use a [Wronskian](RamanujanPi/Proof/Wronskian.lean) and a [period transformation](RamanujanPi/Proof/Reduction.lean) to reduce the problem to a [modular equation](RamanujanPi/Proof/Modular.lean). The [local curve derivative](RamanujanPi/Curve.lean) supplies the factor 1103/3267.
+3. Establish [inversion](RamanujanPi/Proof/Inversion.lean) using double sums and differential identities. Prove the degree-29 relation by [local uniqueness](RamanujanPi/Proof/Unique29.lean), an [implicit branch](RamanujanPi/Proof/Implicit29.lean), and [analytic continuation](RamanujanPi/Proof/Continuation29.lean).
+4. [Clear denominators](RamanujanPi/Proof/Clear29.lean) and verify a polynomial factorization. Python finds a quotient. Lean [checks its packed encoding](RamanujanPi/Proof/PackedProof.lean) with the kernel and [transfers it to the analytic problem](RamanujanPi/Proof/Ramanujan1103.lean).
 
 [Detailed mathematical notes in Chinese](PROOF.md) · [Decision log](DECISIONS.md)
 
-The [Weber coefficient data](https://math.mit.edu/~drew/webermodpoly/phi1_29.new) guided the choice of polynomial. The formal proof verifies the needed properties of the explicit polynomial. Reconstructing it from the table is a separate Python diagnostic. The [Clausen dependency](https://github.com/ldct/lean-eval-chudnovsky/blob/4a7505195632d378c8b5cb888864b344621e1d4d/Submission/Pi/Clausen.lean) is downloaded at build time. See [NOTICE](NOTICE) for attribution and licensing boundaries.
+The [Weber coefficient data](https://math.mit.edu/~drew/webermodpoly/phi1_29.new) guided the choice of polynomial. The formal proof verifies the needed properties of the explicit polynomial. Reconstructing it from the table is a separate Python diagnostic. The [Clausen specialization](RamanujanPi/Clausen.lean) uses a finite telescoping convolution.
+The [Gauss equation](RamanujanPi/Gauss.lean) follows by differentiating weighted series.
+See [NOTICE](NOTICE) for historical dependencies.
 
 ## Paper and data
 
 [**What Survives the Proof? Credit Assignment in a Lean Formalization of Ramanujan’s 1103 Series**](paper/what-survives.pdf) · Zehao Lin
 
-The original proof reaches 13 of 25 sufficient-condition theorems. Eight additional checked proofs, including a syntax control, recover all 12 omitted stages between them. The study distinguishes proof references from historical search value. Run the saved-data analysis with Python alone.
+The published measurements refer to v1.0.0. The original proof reaches 13 of 25 sufficient-condition theorems. Eight additional checked proofs, including a syntax control, recover all 12 omitted stages between them. The study distinguishes proof references from historical search value. Run the saved-data analysis with Python alone.
 
 ~~~sh
 python3 research/trajectory/analyze.py
@@ -90,6 +105,6 @@ The [replication guide](research/trajectory/README.md) covers Lean extraction an
 
 ## Contributing
 
-Small examples, simplifications, generalizations of individual lemmas and reports of build failures are welcome. Include your Lean version, the command, and the first failing diagnostic. For mathematical changes, state any additional assumptions and include the axiom output. The historical snapshots serve as fixed research inputs. Keep experiments in separate files.
+Read the [community checklist](research/community/README.md) before considering upstream contributions. Small examples, simplifications, generalizations of individual lemmas and reports of build failures are welcome. Include your Lean version, the command, and the first failing diagnostic. For mathematical changes, state any additional assumptions and include the axiom output. The historical snapshots serve as fixed research inputs. Keep experiments in separate files.
 
 Original project code is available under [Apache-2.0](LICENSE). The paper, data, logs and third-party materials are outside that grant. See [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff). OpenAI Codex assisted with the formalization, experiments and writing.
