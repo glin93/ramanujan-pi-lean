@@ -1,0 +1,60 @@
+% Render with pdflatex and pdftoppm -r 144 -png.
+\documentclass[tikz,multi=tikzpicture]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{tgpagella,tgheros,amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{10233D}
+\definecolor{deep}{HTML}{123557}
+\definecolor{jade}{HTML}{087671}
+\definecolor{mint}{HTML}{63E0C1}
+\definecolor{gold}{HTML}{FFCF80}
+\definecolor{slate}{HTML}{405773}
+\definecolor{paper}{HTML}{F4F8FC}
+\definecolor{line}{HTML}{98ABBF}
+\newcommand{\sizept}[1]{\fontsize{#1}{#1}\selectfont}
+\tikzset{every node/.style={inner sep=0pt,outer sep=0pt},flow/.style={line width=1.9pt,slate,-{Stealth[length=8pt,width=8pt]}}}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\clip[rounded corners=15pt] (0,0) rectangle (1000,248);
+\fill[ink] (0,0) rectangle (1000,248);
+\begin{scope}[shift={(819,124)}]
+  \foreach \r in {70,116,143,171,202,242}{
+    \draw[deep,line width=.9pt] (0,0) circle[radius=\r pt];}
+  \foreach \n in {0,...,28}{
+    \begin{scope}[rotate=360*\n/29]
+      \draw[mint!56!ink,line width=.76pt] (89,0) ellipse [x radius=78pt,y radius=36pt];
+      \draw[gold!86!ink,line width=.68pt] (57,0) ellipse [x radius=46pt,y radius=21pt];
+      \fill[mint] (116,0) circle[radius=1.55pt];
+    \end{scope}}
+  \fill[ink] (0,0) circle[radius=35pt];
+  \draw[gold,line width=.9pt] (0,0) circle[radius=35pt];
+  \node[white] at (0,1) {\scalebox{1.8}{\sizept{22}$\pi$}};
+\end{scope}
+\node[anchor=west,mint] at (47,208) {\sffamily\bfseries\sizept{15}LEAN 4\quad\textcolor{white!40!ink}{/}\quad ANALYTIC NUMBER THEORY};
+\node[anchor=west,white] at (45,153) {\sizept{46}\bfseries Ramanujan's 1103 series};
+\node[anchor=west,white] at (48,69) {\scalebox{1.36}{\sizept{22}$\displaystyle
+\frac{1}{\pi}=\frac{2\sqrt{2}}{9801}\sum_{n=0}^{\infty}
+\frac{(4n)!\,(\textcolor{gold}{1103}+26390n)}{(n!)^4\,396^{4n}}$}};
+\end{tikzpicture}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily,text=ink]
+\fill[paper,rounded corners=15pt] (0,0) rectangle (1000,454);
+\foreach \x/\t in {177/QSeries,500/Series and periods,823/PolyCert}{
+  \filldraw[fill=white,draw=line,rounded corners=9pt,line width=1pt] (\x-149,303) rectangle (\x+149,422);
+  \node at (\x,391) {\bfseries\sizept{22}\t};
+  \draw[flow] (\x,303) -- (\x,262);}
+\foreach \x/\a/\b in {177/{Abel means, double sums}/{First integrals},500/{Clausen identity}/{Quadratic transformation},823/{Signed integer packing}/{Polynomial certificates}}{
+  \node[slate] at (\x,355) {\sizept{17}\a};
+  \node[slate] at (\x,330) {\sizept{17}\b};}
+\foreach \x in {177,823}{
+  \draw[jade,line width=4pt,line cap=round] (\x-54,422)--(\x+54,422);}
+\draw[deep,line width=4pt,line cap=round] (446,422)--(554,422);
+\fill[deep,rounded corners=10pt] (28,146) rectangle (972,261);
+\node[white] at (500,226) {\sizept{24}\bfseries RamanujanPi};
+\node[mint] at (500,184) {\sizept{19}Period inversion\qquad$\boldsymbol{\cdot}$\qquad Degree-29 Weber equation\qquad$\boldsymbol{\cdot}$\qquad Kernel certificate};
+\draw[flow] (500,146)--(500,105);
+\fill[ink,rounded corners=10pt] (28,28) rectangle (972,104);
+\node[anchor=west,white] at (60,66) {\sizept{22}\bfseries AuditFinal};
+\node[white] at (495,66) {\sizept{19}\ttfamily audited\_ramanujan\_1103};
+\node[anchor=east,gold] at (940,66) {\sizept{18}Convergence and exact sum};
+\end{tikzpicture}
+\end{document}

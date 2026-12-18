@@ -1,4 +1,12 @@
-# Ramanujan 的 1103 公式 · Lean 4
+[![拉马努金的 1103 级数与 Lean 4 形式化证明](docs/ramanujan.png)](AuditFinal.lean)
+
+<p align="center">
+  <a href="AuditFinal.lean"><b>定理原文</b></a> ·
+  <a href="#复现"><b>复现</b></a> ·
+  <a href="PROOF.md"><b>数学路线</b></a> ·
+  <a href="paper/what-survives.pdf"><b>论文</b></a> ·
+  <a href="README.md"><b>English</b></a>
+</p>
 
 [Ramanujan1103.lean](RamanujanPi/Proof/Ramanujan1103.lean) 给出无前提的定理 `ramanujan_1103 : RamanujanPi.Formula`。它同时证明级数收敛及其和。等价的教科书形式由 `ramanujan_1103_textbook` 给出。
 
@@ -9,9 +17,21 @@ $$
 
 [AuditFinal.lean](AuditFinal.lean) 独立写出阶乘、常数与 `HasSum` 结论，直接使用主定理作为证明。可据此核对 [Formula](RamanujanPi/Target.lean) 和 [term](RamanujanPi/Series.lean) 的定义。
 
+## 证明架构
+
+[![QSeries 和 PolyCert 支撑主证明，AuditFinal 核对阶乘形式结论](docs/architecture.png)](PROOF.md)
+
+图中两侧的库可以单独使用。中间的级数和周期论证属于主工程。封面上的 29 重旋转对称图案对应证明中的 29 次 Weber 模方程。
+
+| 模块 | 用途 | 示例 |
+|---|---|---|
+| [`QSeries`](QSeries.lean) | Abel 平均、二重级数拆分、第一积分 | [Abel 极限](examples/Abel.lean) |
+| [`PolyCert`](PolyCert.lean) | 交换环上的二元多项式证书 | [平方差](examples/Check.lean) |
+| [`RamanujanPi`](RamanujanPi.lean) | 从同一定理取出收敛性和精确和值 | [调用主定理](examples/Use.lean) |
+
 ## 复现
 
-当前开发分支只需 Lean、mathlib 和其常规依赖。安装 elan 和 Git 后在根目录执行。
+当前主分支只需 Lean、mathlib 和其常规依赖。安装 elan 和 Git 后在根目录执行。
 
 ~~~sh
 lake build
@@ -31,5 +51,5 @@ lake env lean AuditFinal.lean
 
 ## 依赖与范围
 
-此分支自行证明所需的 [Clausen 特例](RamanujanPi/Clausen.lean) 和
+主工程自行证明所需的 [Clausen 特例](RamanujanPi/Clausen.lean) 和
 [超几何方程](RamanujanPi/Gauss.lean)。旧版依赖和数据来源见 [NOTICE](NOTICE)。
