@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: sha256sum -c Checks/verified.sha256
+      - run: sha256sum -c research/trajectory/v1.sha256
       - run: python3 research/trajectory/analyze.py
       - run: python3 paper/matrix.py
       - run: git diff --exit-code -- research/trajectory/*.csv paper/matrix.tex

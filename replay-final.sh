@@ -1,10 +1,14 @@
 #!/bin/sh
+# Replay every library module from its imports, including optional proof routes.
 set -eu
 cd "$(dirname "$0")"
-# Limit module discovery to the compiled files, excluding toolchains and past builds.
-mkdir -p .local/replay
-for src in .local/Clausen.olean Checks/*.lean; do
-  name=$(basename "$src" .lean)
-  cp ".local/${name%.olean}.olean" .local/replay/
+mkdir -p .local
+lake build AuditFinal PolyCert QSeries RamanujanPi.Proof.AxisE4 RamanujanPi.Proof.Order29
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+lake env leanchecker -v PolyCert QSeries RamanujanPi AuditFinal >.local/replay-all.log
+for f in PolyCert.lean QSeries.lean RamanujanPi.lean AuditFinal.lean \
+         PolyCert/*.lean QSeries/*.lean RamanujanPi/*.lean RamanujanPi/Proof/*.lean; do
+  mod=$(printf '%s' "${f%.lean}" | tr / .)
+  grep -Fxq "replaying $mod" .local/replay-all.log || { echo "Missing $mod" >&2; exit 1; }
 done
-lake env sh -c 'LEAN_PATH="$PWD/.local/replay:$LEAN_PATH" leanchecker -v PackedProof CertBridge Ramanujan1103'
+grep -c '^replaying ' .local/replay-all.log

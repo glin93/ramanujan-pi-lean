@@ -7,11 +7,16 @@ python3 research/trajectory/analyze.py
 python3 paper/matrix.py
 ~~~
 
-This path reads [the declaration extract](declarations.tsv.gz), the eight [snapshot subsets](../../snapshots), and the log. The subsets preserve the Lean source bytes, audit text and decision log, excluding unrelated files and caches. The last snapshot is checked against the working tree. The fixed inputs refer to the historical proof only. See the v1.0.0 tag when comparing later modifications.
+This path reads [the declaration extract](declarations.tsv.gz), the eight [snapshot subsets](../../snapshots), and the log. The subsets preserve the Lean source bytes, audit text and decision log, excluding unrelated files and caches. The last snapshot is checked against the original v1 source digests in Checks/verified.sha256. The fixed inputs refer to the historical proof only. See the v1.0.0 tag when comparing later modifications.
 
-To regenerate the extract using Lean, first run the [full proof build](../../README.md#check-the-theorem), then run the following.
+The graph describes the historical code. To regenerate the extract using Lean, use the original
+commit in a separate checkout with the v1 build. That build downloads the external Clausen dependency.
+The current library is self-contained relative to mathlib, and has a different dependency graph.
 
 ~~~sh
+git worktree add --detach ../ramanujan-paper-v1 c37fdb6e5201aecfaa9986417c391f6c8d1fea44
+cd ../ramanujan-paper-v1
+sh check-bridge.sh
 sh research/trajectory/run.sh
 python3 paper/matrix.py
 git diff --exit-code -- research/trajectory/*.csv paper/matrix.tex

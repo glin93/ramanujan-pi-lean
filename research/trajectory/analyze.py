@@ -26,7 +26,12 @@ for a in archives:
     print(history[-1])
 save('snapshots.csv','archive last_log_local lean_files identical_to_final missing_in_final audited_names',history)
 mods={n[:-5].removeprefix('Checks/').replace('/','.') for n in final}
-assert all(Path(k).read_bytes()==v for k,v in final.items())
+# Compare v1 with the original checksums, independently of later module moves.
+import hashlib
+manifest = {name: sha for sha, name in
+            (line.split(maxsplit=1) for line in Path('Checks/verified.sha256').read_text().splitlines())}
+assert set(final)=={k for k in manifest if k.endswith('.lean')}
+assert all(hashlib.sha256(v).hexdigest()==manifest[k] for k,v in final.items())
 graph={}
 module={}
 kind={}

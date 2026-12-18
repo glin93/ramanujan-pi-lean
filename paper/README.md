@@ -14,3 +14,5 @@ sh paper/build.sh
 ~~~
 
 The script regenerates Figure 1, embeds it into a standalone main.tex, produces .local/what-survives-arxiv.zip and compiles the same source twice. The bibliography is inline. The PDF is a preprint. No arXiv identifier has been assigned here.
+
+The paper reports the v1.0.0 proof. The later community refactor changes the proof graph.

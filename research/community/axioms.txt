@@ -1,0 +1,3 @@
+'audited_ramanujan_1103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ramanujan_1103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ramanujan_1103_textbook' depends on axioms: [propext, Classical.choice, Quot.sound]
