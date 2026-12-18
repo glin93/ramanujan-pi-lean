@@ -1,0 +1,36 @@
+import RamanujanPi
+
+#print axioms RamanujanPi.factorial_four
+#print axioms RamanujanPi.term_eq
+#print axioms RamanujanPi.term_step
+#print axioms RamanujanPi.summable_term
+#print axioms RamanujanPi.reduction
+#print axioms RamanujanPi.textbook_form
+#print axioms RamanujanPi.slope
+#print axioms RamanujanPi.moments
+#print axioms RamanujanPi.analytic_target
+#print axioms RamanujanPi.modular_target
+#print axioms RamanujanPi.of_periods
+#print axioms RamanujanPi.zero_of_flux
+#print axioms RamanujanPi.coeff_limit
+#print axioms RamanujanPi.Y_limit
+#print axioms RamanujanPi.P_limit
+#print axioms RamanujanPi.alpha_unit
+#print axioms RamanujanPi.weber_normalization
+#print axioms RamanujanPi.Weber29.root
+#print axioms RamanujanPi.Weber29.scaled_tangent
+#print axioms RamanujanPi.Weber29.branch_unique
+#print axioms RamanujanPi.Weber29.branch_analytic
+#print axioms RamanujanPi.Weber29.branch_slope
+#print axioms RamanujanPi.Weber29.dV0
+#print axioms RamanujanPi.Weber29.dX0
+#print axioms RamanujanPi.Weber29.dB0
+#print axioms RamanujanPi.Weber29.Mdiff
+#print axioms RamanujanPi.Weber29.M_relation
+#print axioms RamanujanPi.Weber29.dX
+#print axioms RamanujanPi.Weber29.dB
+#print axioms RamanujanPi.Y_lower
+#print axioms RamanujanPi.Y_small
+#print axioms RamanujanPi.Weber29.root_ge_one
+#print axioms RamanujanPi.Weber29.branch_uniform
+#print axioms RamanujanPi.Weber29.select_scale

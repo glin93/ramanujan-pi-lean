@@ -1,0 +1,26 @@
+theorem,module,original,direct,viaDisc,viaAxis,viaAxisProduct,directFull,viaFull,viaOrder,control,snapshots_with_audit,original_other_theorems_in_module
+RamanujanPi.of_periods,RamanujanPi.Pullback,1,1,1,1,1,1,1,1,1,8,RamanujanPi.alpha_pos RamanujanPi.alpha_small RamanujanPi.alpha_spec RamanujanPi.deriv_U RamanujanPi.modular_target
+RamanujanPi.of_three_identities,Quadratic,1,1,1,1,1,1,1,1,1,8,RamanujanPi.G_analytic RamanujanPi.Gflux RamanujanPi.Y_cast RamanujanPi.Y_deriv RamanujanPi.Yc_analytic RamanujanPi.Yflux RamanujanPi.dQ RamanujanPi.qnorm RamanujanPi.quadratic RamanujanPi.square_U _private.Quadratic.0.RamanujanPi.nonpole
+RamanujanPi.of_modular_values,Wronskian,1,1,1,1,1,1,1,1,1,8,RamanujanPi.Pd RamanujanPi.W_constant RamanujanPi.W_limit RamanujanPi.Wd RamanujanPi.Yd RamanujanPi.Yprime_cont_zero RamanujanPi.wronskian
+RamanujanPi.Weber29.of_local_transformation,Multiplier,1,1,1,1,1,1,1,1,1,8,RamanujanPi.Weber29.multiplier_at_center
+RamanujanPi.Weber29.of_period_transform,Reduction,1,1,1,1,1,1,1,1,1,8,
+RamanujanPi.Weber29.of_ratio,Ratio,1,1,1,1,1,1,1,1,1,8,RamanujanPi.Weber29.dR RamanujanPi.Weber29.dR_path RamanujanPi.Weber29.inside_B RamanujanPi.Weber29.inside_X RamanujanPi.Weber29.period_of_ratio RamanujanPi.Weber29.period_pos
+RamanujanPi.Weber29.of_modular_equation,Modular,1,1,1,1,1,1,1,1,1,8,RamanujanPi.Weber29.curve_of_match RamanujanPi.Weber29.ratio_of_modular
+RamanujanPi.Weber29.of_products,Nome,0,0,0,0,0,0,1,0,0,8,RamanujanPi.Weber29.T_inv RamanujanPi.Weber29.logFactor_summable RamanujanPi.Weber29.nome_inside RamanujanPi.Weber29.nome_power
+RamanujanPi.Weber29.of_lambert_product,Lambert,0,0,0,0,0,0,1,0,0,7,RamanujanPi.Weber29.Uq_deriv RamanujanPi.Weber29.dLogNome RamanujanPi.Weber29.dOdds RamanujanPi.Weber29.inversion_of_lambert RamanujanPi.Weber29.logNome_mono RamanujanPi.Weber29.logNome_one RamanujanPi.Weber29.log_sum_deriv RamanujanPi.Weber29.reverse_log
+RamanujanPi.Weber29.of_euler_product,Euler,0,0,0,0,0,0,1,0,0,7,RamanujanPi.Weber29.flux_of_euler
+RamanujanPi.Weber29.of_system_product,System29,0,0,0,0,0,0,1,0,0,7,RamanujanPi.Weber29.euler_of_system
+RamanujanPi.Weber29.of_weight_four_product,WeightFour,0,0,0,0,0,0,1,0,0,7,RamanujanPi.Weber29.system_of_weight_four
+RamanujanPi.Weber29.of_poly_product,Polynomial29,0,0,0,0,0,0,1,0,0,7,RamanujanPi.Weber29.axis_exp RamanujanPi.Weber29.discQ_eq RamanujanPi.Weber29.level_of_poly
+RamanujanPi.Weber29.of_poly_half,HalfRange,0,0,1,1,1,0,0,0,0,7,RamanujanPi.Weber29.modular_of_half RamanujanPi.Weber29.ordered_modular
+RamanujanPi.Weber29.of_axis_half,AxisE4,0,0,0,1,1,0,0,0,0,7,
+RamanujanPi.Weber29.of_axis_product,RamanujanD,0,0,0,0,1,0,0,0,0,6,RamanujanPi.Weber29.diag_deriv RamanujanPi.Weber29.ramanujanD_eis4 RamanujanPi.Weber29.single_sum
+RamanujanPi.Weber29.of_disc_half,LevelFour,0,0,1,0,0,0,0,0,0,6,RamanujanPi.Weber29.lambert_odd RamanujanPi.Weber29.odd_convolution RamanujanPi.Weber29.odd_moment RamanujanPi.Weber29.weight_four
+RamanujanPi.Weber29.of_half_product,Inversion,1,1,0,0,0,0,0,1,1,5,RamanujanPi.Weber29.disc_identity RamanujanPi.Weber29.gap_prod RamanujanPi.Weber29.inversion RamanujanPi.Weber29.log_limit RamanujanPi.Weber29.prod_slope
+RamanujanPi.Weber29.of_weber_product,WeberProduct,1,0,0,0,0,0,0,1,0,5,RamanujanPi.Weber29.branchXY_center RamanujanPi.Weber29.branchXY_regular RamanujanPi.Weber29.curveXY_to_curve RamanujanPi.Weber29.half_of_weber RamanujanPi.Weber29.rootU_pos RamanujanPi.Weber29.rootU_sq
+RamanujanPi.Weber29.of_local_weber,Continuation29,1,0,0,0,0,0,0,1,0,4,RamanujanPi.Weber29.rExp_analytic RamanujanPi.Weber29.rExp_eq RamanujanPi.Weber29.residual_analytic RamanujanPi.Weber29.residual_eq RamanujanPi.Weber29.weber_of_local
+RamanujanPi.Weber29.of_regular29,Regular29,0,0,0,0,0,0,0,1,0,4,
+RamanujanPi.Weber29.of_positive_derivatives,Order29,0,0,0,0,0,0,0,1,0,4,
+RamanujanPi.Weber29.of_curve_solution,Unique29,1,0,0,0,0,0,0,0,0,2,RamanujanPi.Weber29.unique29
+RamanujanPi.Weber29.of_branch_equation,BranchEquation,1,0,0,0,0,0,0,0,0,2,RamanujanPi.Weber29.candidateK_deriv RamanujanPi.Weber29.candidateM_deriv RamanujanPi.Weber29.candidateY_deriv
+RamanujanPi.Weber29.of_polynomial_goal,PolynomialGoal,1,0,0,0,0,0,0,0,0,2,RamanujanPi.Weber29.implicit_partial RamanujanPi.Weber29.partialV_analytic RamanujanPi.Weber29.partialV_zero RamanujanPi.Weber29.plane_analytic RamanujanPi.Weber29.polyN_eq

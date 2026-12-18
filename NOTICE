@@ -1,0 +1,14 @@
+Ramanujan's 1103 series in Lean 4
+Zehao Lin, 2026
+
+The Apache License 2.0 applies to original project code (Lean, Python and
+shell scripts), including the same code in historical snapshots. It does
+not cover the manuscript, logs, data, or third-party material.
+
+The build downloads a pinned Clausen source by ldct from
+https://github.com/ldct/lean-eval-chudnovsky
+at 4a7505195632d378c8b5cb888864b344621e1d4d. Its source and compiled
+artifacts are not redistributed here. Check upstream terms before reuse.
+Mathlib and its dependencies retain their respective licenses.
+Checks/phi1_29.new contains numeric Weber polynomial coefficients from
+https://math.mit.edu/~drew/webermodpoly/phi1_29.new (Andrew V. Sutherland).

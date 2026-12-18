@@ -1,0 +1,15 @@
+name: Artifact consistency
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tables:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sha256sum -c Checks/verified.sha256
+      - run: python3 research/trajectory/analyze.py
+      - run: python3 paper/matrix.py
+      - run: git diff --exit-code -- research/trajectory/*.csv paper/matrix.tex

@@ -1,0 +1,180 @@
+P(5,2)=0 35228505312 -11893799008 1103/3267 2206/9801
+P(5,2)=0 35228505312 -11893799008 1103/3267 2206/9801
+Y(x(q))^2: all 161 integer coefficients agree
+128 t^105 P(d,e): all 961 integer coefficients vanish
+P(5,2)=0 35228505312 -11893799008 1103/3267 2206/9801
+12 DA = A²-C: all 513 integer coefficients agree
+C+4C₂ = 5L²: all 513 integer coefficients agree
+C-C₂ = 16p(16C₂-C): all 513 integer coefficients agree
+8 L D²L - 12 (DL)² - 3 x(1-x)L⁴: all 513 integer coefficients vanish
+P(5,2)=0 35228505312 -11893799008 1103/3267 2206/9801
+residual terms 2010
+quotient 1510 remainder 0 []
+BranchEquation: 2557 residual terms = 34-term B times 1984-term quotient, remainder 0
+.local/ref/Submission/Pi/Clausen.lean: OK
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 3367 file(s)
+✔ [2695/2712] Built RamanujanPi.Series (5.9s)
+✔ [2696/2712] Built RamanujanPi.Uniqueness (5.9s)
+✔ [2697/2712] Built RamanujanPi.Asymptotic (5.0s)
+✔ [2698/2712] Built RamanujanPi.Curve (6.5s)
+✔ [2699/2712] Built RamanujanPi.Parameters (1.4s)
+✔ [2700/2712] Built RamanujanPi.Root (1.5s)
+✔ [2701/2712] Built RamanujanPi.Branch (1.8s)
+✔ [2702/2712] Built RamanujanPi.Target (1.4s)
+✔ [2703/2712] Built RamanujanPi.Derivative (1.3s)
+✔ [2704/2712] Built RamanujanPi.Pullback (1.6s)
+✔ [2705/2712] Built RamanujanPi.Endpoint (1.7s)
+✔ [2706/2712] Built RamanujanPi.Weber (1.4s)
+✔ [2707/2712] Built RamanujanPi.Bounds (1.8s)
+✔ [2708/2712] Built RamanujanPi.Coordinates (1.6s)
+✔ [2709/2712] Built RamanujanPi.Velocity (1.5s)
+✔ [2710/2712] Built RamanujanPi.Selection (1.5s)
+✔ [2711/2712] Built RamanujanPi (1.4s)
+Build completed successfully (2712 jobs).
+'RamanujanPi.factorial_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.term_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.term_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.summable_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.textbook_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.analytic_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.modular_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.of_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.zero_of_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.coeff_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Y_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.P_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.alpha_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.weber_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.scaled_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.branch_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.branch_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.branch_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.dV0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.dX0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.dB0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.Mdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.M_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.dX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.dB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Y_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Y_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.root_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.branch_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.select_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.clausen_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.quartic_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.of_three_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.W_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.wronskian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.of_modular_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_local_transformation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.center_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_period_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_modular_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.logFactor_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.Uq_q0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.inversion_of_lambert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_lambert_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.xq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.dl_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.lambert_of_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_euler_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_system_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_weight_four_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_poly_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.lambert_eq_E2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_poly_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.eis4_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.poly_of_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_axis_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.frac_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.kernel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.pair_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.kernel_pos_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.momentQ_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.gridB_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.triangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.cancel_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.eis2_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.eis4_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.ramanujanD_eis4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_axis_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.odd_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.odd_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.even_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.cancel_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.line_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.pair_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.weight_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_disc_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.weightG_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.baseG_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.delta_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.gridG_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.cancelG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.sum_derivG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.Gq_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.Gq_dzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.Gq_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.L_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.quotient_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.gap_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.disc_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_half_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.branchXY_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.curveXY_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_weber_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.branchXY_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.branch_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.plus_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_local_weber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.regular_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_regular29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_positive_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.euler_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.root_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.speed_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.accel_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.scale_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.K29_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.M29_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.speed_ratio_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.param_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.relative_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.deviation_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.param_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.actual_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.unique29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_curve_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.implicitZ_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.candidate_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.candidate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.candidateK_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.candidateM_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_branch_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.clear_ratio29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.branch_of_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.of_polynomial_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.radix_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.Packed.Valid.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.CertExpr.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.Certificate.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.CertExpr.along_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.Certificate.eval_DA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ramanujan_1103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ramanujan_1103_textbook' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audited_ramanujan_1103' depends on axioms: [propext, Classical.choice, Quot.sound]

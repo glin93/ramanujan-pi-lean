@@ -1,0 +1,8 @@
+'RamanujanPi.Weber29.Trajectory.directFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.Trajectory.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.Trajectory.viaOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.Trajectory.viaFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.Trajectory.viaAxisProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.Trajectory.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.Trajectory.viaDisc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujanPi.Weber29.Trajectory.viaAxis' depends on axioms: [propext, Classical.choice, Quot.sound]

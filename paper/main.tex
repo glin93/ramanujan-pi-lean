@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{183450}
+\definecolor{sea}{HTML}{006E69}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={What Survives the Proof? Credit Assignment in a Lean Formalization of Ramanujan's 1103 Series},pdfauthor={Zehao Lin}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}What Survives the Proof?}
+\fancyhead[R]{\small\color{ink}Zehao Lin}
+\fancyfoot[C]{\thepage}
+\newcommand{\id}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\repo}{https://github.com/glin93/ramanujan-pi-lean}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\yes}{\textcolor{sea}{\ensuremath{\blacksquare}}}
+\newcommand{\noo}{\textcolor{black!35}{\ensuremath{\cdot}}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\hrule height 1.2pt}\vspace{13pt}
+{\huge\bfseries What Survives the Proof?\par}
+\vspace{5pt}
+{\Large Credit Assignment in a Lean Formalization\\[3pt] of Ramanujan's 1103 Series\par}
+\vspace{13pt}
+{\large\bfseries Zehao Lin}\\[3pt]
+MemTensor (Shanghai) Technology Co., Ltd.\\
+\href{mailto:linzh@memtensor.cn}{\texttt{linzh@memtensor.cn}}
+\end{center}
+\begin{abstract}
+Can a completed proof tell us which intermediate results helped a theorem-proving agent? We examine a Lean 4 formalization of Ramanujan's 1103 series for $1/\pi$ using eight source snapshots, 224 decision records, and the elaborated proof terms. We identify 25 theorems that reduce the final claim to sufficient conditions. The original proof reaches 13. We construct eight additional proofs of the same statement, including a syntax control. Together they recover all 12 omitted stages. In three matched comparisons, changing how the proof invokes established results changes one, three, or six stage labels while preserving the set of reachable non-stage declarations in the measured graph. Replacing a direct term by tactic syntax changes none. These examples establish a sensitivity of dependency-based labels to proof organization. Determining whether a particular step helped discovery requires a different experiment. We release the formalization, extraction code, and paired proofs for independent checks.
+\end{abstract}
+
+\section{Introduction}
+Suppose a prover establishes that a product identity would imply its target. Later, it finds that the identity on a smaller interval suffices. The finished proof may bypass the first reduction completely. A curator training on the finished artifact faces a choice. Should the earlier reduction receive credit?
+
+This question arises when turning successful agent sessions into supervision. A kernel can check a proposed theorem. A dependency graph can show where that theorem occurs. A decision about which historical actions to reward requires an account of what those actions contributed during search. The three questions have distinct units of analysis.
+
+We study one successful, user-directed coding-agent session in detail. The mathematical target allows us to fix an exact statement, including convergence, while varying how intermediate results are composed. Our main experiment holds the proof of a shared mathematical input fixed and changes the final calls. Our second experiment asks which earlier reductions can be used in a verified alternative proof. The result is an existence test for reuse, with no assumption that historical search would have found each alternative.
+
+\begin{center}\small\href{\repo}{\textbf{Code, Lean proofs, and data}\quad github.com/glin93/ramanujan-pi-lean}\end{center}
+
+\clearpage
+\section{A mathematical task with observable stages}
+\subsection{Statement and verification boundary}
+The target is the classical identity
+\begin{equation}
+\frac{1}{\pi}=\frac{2\sqrt{2}}{9801}\sum_{n=0}^{\infty}
+\frac{(4n)!\,(1103+26390n)}{(n!)^4\,396^{4n}} .
+\label{eq:pi}
+\end{equation}
+Guillera develops a modular-polynomial approach \cite{guillera}. Ern and Wangsa give a proof using hypergeometric series and lattice sums \cite{ern}. We use the formula as a case study and make no priority claim.
+
+The Lean target \id{Formula} uses \id{HasSum} with sum $9801/(2\sqrt2)\cdot\pi^{-1}$. The file \id{AuditFinal.lean} spells out the factorial expression and accepts the original theorem directly. This check matters because the totalized sum operator alone does not express convergence. The original theorem, its textbook corollary, the explicit statement, and the eight experimental roots each report only \id{propext}, \id{Classical.choice}, and \id{Quot.sound}.
+
+The proof reduces the series to hypergeometric values and derivatives via a Clausen identity and a quadratic transformation. A period relation connects these to an inversion identity and a degree-29 modular equation. The latter is established by matching a local analytic branch to a product using uniqueness of a differential system. Analytic continuation then gives the required domain. The construction uses an external Clausen source pinned by commit and digest \cite{clausen}. A Weber coefficient table \cite{weber} guides the polynomial choice. Lean checks the required identities for the explicit polynomial. The historical derivation from the coefficient table is outside that claim.
+
+\subsection{The record}
+The user specified the target, requested continued work, and asked for timestamped decisions including reversals. The agent edited source files, ran Lean and auxiliary computations, and maintained a decision log. Its 224 entries span 12:07:19 to 13:40:17 on 18 December 2026 (UTC+8). The initial two rounds precede detailed logging. Entries can combine several edits or report a build running alongside other work. We use them to locate decisions, without interpreting the elapsed interval as compute time.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Snapshot & 1&2&3&4&5&6&7&8\\
+\midrule
+Last log entry (HH:MM)&12:36&12:53&13:05&13:13&13:16&13:19&13:28&13:40\\
+Lean files&27&39&52&62&66&69&77&86\\
+Byte-identical in final&27&39&52&62&66&69&77&86\\
+Distinct audited names&49&65&89&106&111&119&135&144\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Every archived Lean file persists under its original path with identical bytes. Selected checkpoints can miss extensive editing between saves. File retention therefore offers no negative examples here. A finer unit is available in the declarations themselves.
+
+\clearpage
+\section{Measuring the effect of proof organization}
+\subsection{Extraction}
+A \emph{stage} is an original project theorem other than the root whose type ends in the constant \id{RamanujanPi.Formula} after removing all outer dependent function binders, including implications. We test the syntax of the elaborated type without unfolding definitions. The rule yields 25 declarations, all independently listed in the final audit. Their names happen to start with \id{of_}. We do not use names to select them. The rule excludes statements that are merely equivalent to the target, and it misses many useful lemmas.
+
+We read constants from the imported module data in Lean 4.32.0-rc1. A directed edge $u\to v$ records a constant in the type of $u$ or in its body for definitions, opaque declarations, and theorems. We retain project modules, the compiled Clausen module, and the experimental module. Paths stop at this boundary. In particular, the graph does not traverse mathlib, tactics, or failed terms. The resulting graph has 1,513 vertices and 5,145 distinct directed edges.
+
+Let $S$ be the 25 stages and $R(p)$ the reachable declarations after removing the nine root names. We study the candidate label $r_p(s)=\mathbf 1[s\in R(p)]$. For two roots define
+\[
+\Delta(p,q)=R(p)\mathbin{\triangle}R(q),\qquad
+d_S=|\Delta(p,q)\cap S|,\quad d_O=|\Delta(p,q)\setminus S|.
+\]
+The second count checks whether other declarations enter or leave the reachable set. Equal sets allow differences in edges, multiplicity, and term structure.
+
+\subsection{Matched comparisons}
+All variants import the same modules. Within each pair they share an established proof of the required product identity. The syntax control spells the same application once as a term and once using \id{apply} and \id{exact}. The other comparisons use different sufficient-condition theorems. The pair names below are the exact declaration suffixes in \id{Routes.lean}.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Left & Right & $d_S$ & $d_O$ & $d_S/25$\\
+\midrule
+\id{direct} & \id{control} &0&0&0\%\\
+\id{viaAxis} & \id{viaAxisProduct} &1&0&4\%\\
+\id{direct} & \id{viaDisc} &3&0&12\%\\
+\id{directFull} & \id{viaFull} &6&0&24\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The last comparison uses the same full-interval product proof twice. One route combines it with inversion and calls the modular-equation reduction. The other passes through a chain of polynomial, weight-four, differential-system, Euler, Lambert, and product reductions. All six are additional stage references. The underlying inversion theorem is already needed elsewhere in the common construction. The equality $d_O=0$ is measured on the entire reachable set, and need not hold for the final application considered in isolation.
+
+\clearpage
+\section{Which stages can be recovered?}
+The original root reaches 13 stages. For nine of the 12 omitted stages, another theorem in the same module is reached, after excluding names containing \id{._} or \id{.eq_}. For example, the inversion proof invokes \id{flux_of_euler} while bypassing \id{of_euler_product}. Module-level reuse alone cannot determine the role of the earlier reduction.
+
+\begin{figure}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}l*{9}{c}@{}}
+\toprule
+Stage (prefix \id{of_} omitted)& O&D&C&B&A&A$'$&F&F$'$&J\\
+\midrule
+First seven stages (each)&\yes&\yes&\yes&\yes&\yes&\yes&\yes&\yes&\yes\\
+\midrule
+\csname @@input\endcsname matrix.tex 
+\midrule
+Total&13&8&8&9&9&10&7&13&12\\
+\bottomrule
+\end{tabular}
+\caption{Reachable stages (\yes) by proof. O is the original. D, C, and B are direct, control, and viaDisc. A and A$'$ use axis identities. F and F$'$ use the full interval. J uses analytic order. The first seven reductions, from periods through the modular equation, occur in all nine proofs. The remaining rows are individual stage names.}
+\end{figure}
+
+\noindent The union across the nine roots covers all 25 stages. The intersection contains seven. The original and F$'$ each reach 13 stages but disagree on 12 labels. Counting reached theorems alone loses the difference. Conversely, J revives a route that was bypassed after the agent proved local uniqueness. It derives the vanishing of a regularized analytic germ from the local curve equation, deduces vanishing of every positive derivative, and invokes the earlier reduction. This is a retrospective construction using the eventual solution. It gives no evidence that starting with the derivative route would have solved the problem faster.
+
+The matched comparisons isolate changes with $d_O=0$. Other pairs can change many additional declarations. Across all 36 unordered pairs, the full results in \id{pairs.csv} distinguish changes in stage labels from changes in the surrounding proof. These observations share a common proof and cannot be used as independent trials.
+
+\clearpage
+\section{Decisions that the final graph cannot date}
+The log suggests three different kinds of training examples. Times below are local and identify the relevant entries in \id{DECISIONS.md}. A record of a reason is evidence about what the agent recorded, with no guarantee that the stated reason was decisive.
+
+\paragraph{Choosing a denominator.}
+At 13:03:32 the agent proposed showing $G(1+U^{12})/L^2$ constant. Nine seconds later it recorded a residual $G/L$ term in the logarithmic derivative and withdrew the proposal. Two quantities, $GU^{12}$ and $L^2-G$, instead obey the same linear differential equation. Either quotient suggests a path to equality. At 13:04:00 the agent chose $L^2-G$ as denominator. An existing series expression makes its positivity accessible by termwise comparison. The proof in \id{DeltaRatio.lean} explicitly uses this fact to discharge a nonzero obligation. Inversion passed at 13:10:20. An experiment on this choice should fix the available lemma set and measure the obligations left by the two orientations.
+
+\paragraph{Changing a verified reduction.}
+At 13:16:46 the analytic-order reduction had compiled. Establishing its premise would require controlling all positive derivatives. At 13:18:50 the log records a first integral for a reparametrized system. With $D=q\,d/dq$ and $r>0$, the equations
+\[
+Dr=rw,\qquad Dw=w^2/2
+\quad\Longrightarrow\quad
+D(w/\sqrt r)=0
+\]
+make the boundary limits $r\to29$ and $w\to0$ sufficient to force $w=0$ and then $r=29$ locally. The local uniqueness theorem passed at 13:21:54. The experiment in column J of Figure~1 shows how the two approaches can be composed after discovery. It does not reconstruct an independent discovery from derivatives.
+
+\paragraph{Making a certificate checkable.}
+At 13:25:01 an external exact calculation confirmed a factorization $R=BQ$ with 2,557, 34, and 1,984 nonzero terms in $R,B,Q$ respectively. To check the identity in Lean, the proof bounds degrees and coefficient mass so that a packed integer equality implies the polynomial identity. A large single-power probe was stopped. The agent used staged powers and then grouped the quotient by blocks of exponents after a recursion-depth failure at 13:34:08. Kernel evaluation passed at 13:34:43 and the unconditional root at 13:35:49. The 648-second interval from external verification to the root includes concurrent work. It cannot establish a speedup. A controlled experiment could hold the polynomial fixed and vary expression layout.
+
+\paragraph{Implication for data collection.}
+A useful record for these decisions includes the state before the choice, available lemmas, the proposed obligation, the checked result, and whether another route subsequently replaced it. A list of dependencies provides only the last proof's references. The snapshot before a decision is particularly valuable because a snapshot taken just after it can leak the solution.
+
+\clearpage
+\section{Related work and scope}
+LeanDojo extracts premise annotations for retrieval \cite{leandojo}. Lean Copilot integrates language-model assistance into interactive proving \cite{copilot}. Process supervision evaluates intermediate mathematical steps \cite{lightman}. FormalRewardBench evaluates reward models using correct proofs paired with error-injected alternatives \cite{formal}. Our comparisons hold correctness fixed and vary reachable declarations. We examine a candidate label one might derive from the artifact. We make no claim that these systems assign that label to historical actions.
+
+\paragraph{Limits and a follow-up experiment.}
+One successful run, one author, a curated log, and intentionally constructed variants do not support a prevalence estimate. Our denominator of 25 depends on the syntactic definition of a stage. Extracting more helper theorems could change that denominator without changing the mathematics. We do not score a trained reward model. The graph is appropriate for identifying references in a particular proof. Our results limit the inference from those references to search utility.
+
+For a causal test, freeze a pre-decision workspace and randomize access to a record of a prior failed attempt. Remove future artifacts, compiled caches, and solution-bearing logs from both conditions. Fix the model, budget, and task. Across independent goals, compare the fraction of continuations that pass a clean rebuild and axiom audit before the budget expires. This estimates the effect of providing that record under the chosen policy. Testing the value of the original action itself would require intervening earlier, before the action occurs.
+
+\paragraph{Reproducibility and assistance.}
+The repository provides a Python-only replay from saved declaration metadata and a Lean extraction path. The latter requires the pinned toolchain, mathlib, and a separately downloaded Clausen file. The archived snapshots contain Lean sources, decision logs, and audit text. No private conversation transcript is required. OpenAI Codex was used extensively for proof construction, logging, analysis, and manuscript drafting. Lean verifies the stated mathematical judgments. The interpretation of the trajectory remains an empirical claim.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{guillera} J. Guillera. The fastest series for $1/\pi$ due to Ramanujan. Proofs from modular polynomials. \arx{1911.03968}.
+\bibitem{ern} T. P. Ern and D. W. Wangsa. A proof of Ramanujan's classic $\pi$ formula. \arx{2411.15803}.
+\bibitem{clausen} ldct. \href{https://github.com/ldct/lean-eval-chudnovsky/blob/4a7505195632d378c8b5cb888864b344621e1d4d/Submission/Pi/Clausen.lean}{Clausen.lean}, lean-eval-chudnovsky, revision \id{4a7505195632}.
+\bibitem{weber} A. V. Sutherland. \href{https://math.mit.edu/~drew/webermodpoly/phi1_29.new}{Weber modular polynomial coefficient data, degree 29}.
+\bibitem{leandojo} K. Yang et al. LeanDojo. Theorem proving with retrieval-augmented language models. \arx{2306.15626}.
+\bibitem{copilot} P. Song, K. Yang, and A. Anandkumar. Lean Copilot. Large language models as copilots for theorem proving in Lean. \arx{2404.12534}.
+\bibitem{lightman} H. Lightman et al. Let's verify step by step. \arx{2305.20050}.
+\bibitem{formal} Z. A. Ulu\c{s}an, B. S. Akbudak, C. S. Erer, and G. G. \c{S}ahin. FormalRewardBench. A benchmark for formal theorem proving reward models. \arx{2605.10141}.
+\end{thebibliography}
+\endgroup
+\end{document}
